@@ -31,10 +31,10 @@ public class PlannerTest {
                 + "<input type=\"button\" value=\"Accept\" onclick=\"document.forms[0].answer.value='1';document.forms[0].submit()\">"
                 + "<input type=\"button\" value=\"Decline\" onclick=\"document.forms[0].answer.value='0';document.forms[0].submit()\">"
                 + "</form></body></html>";
-        Planner.Verdict v = plan("https://10.46.15.1:1003/fgtauth?0a1b2c3d", html);
+        Planner.Verdict v = plan("https://10.50.0.1:1003/fgtauth?0a1b2c3d", html);
         assertTrue(v.ok());
         assertEquals("POST", v.plan.method);
-        assertEquals("https://10.46.15.1:1003/fgtauth", v.plan.url.toString());
+        assertEquals("https://10.50.0.1:1003/fgtauth", v.plan.url.toString());
         assertTrue(v.plan.body, v.plan.body.contains("magic=0a1b2c3d"));
         assertTrue(v.plan.body, v.plan.body.contains("answer=1"));
         assertFalse(v.plan.body, v.plan.body.contains("Decline"));

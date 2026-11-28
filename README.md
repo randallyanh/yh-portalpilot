@@ -1,6 +1,6 @@
 # PortalPilot
 
-**Signs you in to public Wi-Fi login pages automatically, on Android.**
+**Signs you in to public Wi-Fi login pages automatically, and again every time the sign-in expires. On Android.**
 
 Libraries, cafés, airports, hotels and trains often put free Wi-Fi behind a page where
 you tick "I accept the terms" and press *Connect*. Many of these sign-ins also expire,
@@ -86,8 +86,9 @@ access and no accessibility service.
   data.
 - The parsing code reads HTML as plain text, in a single pass, so a hostile page cannot
   slow it down. It never runs a page's scripts. When a button sets a hidden field with a
-  tiny script (for example `answer.value='1'`), PortalPilot reads that assignment and
-  applies it. It doesn't execute it.
+  tiny script (for example `answer.value='1'`, or `sb('1')` calling such a function),
+  PortalPilot reads that assignment and applies it. It doesn't execute it. If the value
+  can't be read that way, it doesn't press the button.
 - Text taken from a page (its title, a button label) is shortened and cleaned before it is
   shown in a notification.
 
@@ -97,11 +98,15 @@ See [SECURITY.md](SECURITY.md) for the threat model.
 
 Android 10 (API 29) or newer. Development and testing happen on HyperOS 3 (Android 16);
 the page rules are tested against the login pages in `app/src/test/resources/portals`.
-Reports from other phones are very welcome.
+On a real FortiGate guest network, PortalPilot signed in again about a second after Android
+noticed that the session had ended, with nobody touching the phone. Reports from other
+phones and networks are very welcome.
 
 Some phone makers stop background apps aggressively, for example Xiaomi, Huawei, OPPO,
-vivo and Samsung. The app shows a short *Finish setup* checklist. Allow notifications, set
-the battery option to *No restrictions*, and on Xiaomi allow *Auto-start*.
+vivo and Samsung. The app shows a short *Finish setup* checklist. Allow notifications and
+set the battery option to *No restrictions*. On HyperOS, signing in works with *Auto-start*
+off, but allowing it lets PortalPilot resume by itself after a restart or an update;
+otherwise it resumes the next time you open it.
 
 ## Limitations
 

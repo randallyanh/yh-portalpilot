@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tagline">自动登录公共 Wi-Fi 的登录页面。</string>
+    <string name="tagline">自动登录公共 Wi-Fi，到期后自动续登。</string>
 
     <string name="status_on">正在留意 Wi-Fi 登录页面</string>
     <string name="status_off">已暂停</string>

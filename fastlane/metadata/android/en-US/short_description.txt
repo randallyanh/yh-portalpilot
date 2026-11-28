@@ -1,1 +1,1 @@
-Signs you in to public Wi-Fi login pages automatically.
+Signs you in to Wi-Fi login pages, and again whenever they expire.

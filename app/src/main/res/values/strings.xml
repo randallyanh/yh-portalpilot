@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">PortalPilot</string>
-    <string name="tagline">Signs you in to public Wi-Fi login pages automatically.</string>
+    <string name="tagline">Signs you in to Wi-Fi login pages, and again whenever they expire.</string>
 
     <string name="status_on">Watching for Wi-Fi login pages</string>
     <string name="status_off">Paused</string>

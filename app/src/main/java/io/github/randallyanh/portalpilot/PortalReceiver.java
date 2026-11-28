@@ -65,6 +65,8 @@ public final class PortalReceiver extends BroadcastReceiver {
             Watcher.rearmLater(app, SAME_NETWORK_WINDOW + 30_000);
             return;
         }
+        // Entry points without a network (session checks, manual wakes) still wait for Android below.
+        if (network == null) network = Watcher.wifi(app);
         boolean fine = r.outcome == Engine.Outcome.SIGNED_IN || r.outcome == Engine.Outcome.ONLINE
                 || r.outcome == Engine.Outcome.DISABLED;
         // Re-arm straight away once Android agrees the network is fine; a fresh registration

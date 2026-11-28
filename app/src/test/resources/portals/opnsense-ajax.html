@@ -1,0 +1,9 @@
+<!doctype html><html><head><title>Login</title>
+<script src="js/jquery.min.js"></script>
+<script>
+$(function(){ $("#signin").click(function(e){ e.preventDefault();
+  $.ajax({type:"POST", url:"/api/captiveportal/access/logon/" + zoneid + "/", dataType:"json",
+    data:{user: $("#inputUsername").val(), password: $("#inputPassword").val()}}).done(function(data){ if (data.clientState == 'AUTHORIZED') { window.location = redirectUrl; } }); }); });
+</script></head><body>
+<div id="login_none"><button class="btn btn-primary" id="signin_anon" type="button">Start</button></div>
+</body></html>

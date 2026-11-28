@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon: Wi-Fi arcs whose base is a "done" badge. Glyph stays inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M44.10,57.60A14,14 0 0,1 63.90,57.60 M37.74,51.24A23,23 0 0,1 70.26,51.24 M31.37,44.87A32,32 0 0,1 76.63,44.87" android:strokeColor="#FFFFFFFF" android:strokeWidth="5.5" android:strokeLineCap="round"/>
+    <path android:pathData="M45.5,67.5a8.5,8.5 0 1,0 17,0a8.5,8.5 0 1,0 -17,0z" android:fillColor="#FF6EE7B7"/>
+    <path android:pathData="M50.2,67.7L53,70.5L58,65.3" android:strokeColor="#FF1E4FE0" android:strokeWidth="2.6"
+        android:strokeLineCap="round" android:strokeLineJoin="round"/>
+</vector>

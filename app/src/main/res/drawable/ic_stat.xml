@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon: the app glyph, cropped to its bounds (white on transparent). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="56" android:viewportHeight="56">
+    <group android:translateX="-26" android:translateY="-26">
+        <path android:pathData="M44.10,57.60A14,14 0 0,1 63.90,57.60 M37.74,51.24A23,23 0 0,1 70.26,51.24 M31.37,44.87A32,32 0 0,1 76.63,44.87" android:strokeColor="#FFFFFFFF" android:strokeWidth="6" android:strokeLineCap="round"/>
+        <path android:pathData="M45.5,67.5a8.5,8.5 0 1,0 17,0a8.5,8.5 0 1,0 -17,0z" android:fillColor="#FFFFFFFF"/>
+    </group>
+</vector>

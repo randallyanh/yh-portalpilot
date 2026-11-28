@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed (monochrome) icon: same glyph, one colour; the badge becomes a ring. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M44.10,57.60A14,14 0 0,1 63.90,57.60 M37.74,51.24A23,23 0 0,1 70.26,51.24 M31.37,44.87A32,32 0 0,1 76.63,44.87" android:strokeColor="#FFFFFFFF" android:strokeWidth="5.5" android:strokeLineCap="round"/>
+    <path android:pathData="M46.5,67.5a7.5,7.5 0 1,0 15,0a7.5,7.5 0 1,0 -15,0z" android:strokeColor="#FFFFFFFF" android:strokeWidth="2.2"/>
+    <path android:pathData="M50.6,67.7L53,70.1L57.6,65.5" android:strokeColor="#FFFFFFFF" android:strokeWidth="2.2"
+        android:strokeLineCap="round" android:strokeLineJoin="round"/>
+</vector>

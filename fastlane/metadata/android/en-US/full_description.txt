@@ -1,0 +1,6 @@
+<p>Libraries, cafés, airports, hotels and trains often put free Wi-Fi behind a page where you tick "I accept" and press Connect, and many of these sign-ins expire after an hour or two. PortalPilot does it for you in a few seconds.</p>
+<ul>
+<li><b>Light:</b> no background service and no polling. Android wakes PortalPilot only when a Wi-Fi network wants a sign-in.</li>
+<li><b>Easy:</b> it asks once for each new login page; after that it's automatic. It learns how long sessions last and signs in again as soon as one ends.</li>
+<li><b>Safe:</b> four basic permissions and no location. No libraries, ads, tracking or accounts. It never fills in passwords, personal details, codes or payments, and never ticks marketing boxes.</li>
+</ul>

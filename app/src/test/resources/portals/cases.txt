@@ -1,0 +1,26 @@
+# Login pages modelled on common captive-portal systems (structure only; text is our own).
+# file | page URL | expected: "block:<REASON>" or "<METHOD> <url prefix>" | then +must_contain / -must_not_contain (URL + body)
+fortigate-disclaimer.html | https://10.50.0.1:1003/fgtauth?070a0d8b1c33d9f2 | POST https://10.50.0.1:1003/fgtauth | +magic=070a0d8b1c33d9f2 | +answer=1 | -decline
+opennds-click-to-continue.html | http://192.168.8.1:2050/opennds_preauth/?fas=x | GET http://192.168.8.1:2050/opennds_preauth/ | +continue=clicked | -terms=yes
+opennds-landing-continue.html | http://192.168.8.1:2050/opennds_preauth/?fas=x | GET http://192.168.8.1:2050/opennds_preauth/ | +landing=yes
+opennds-button-navigates.html | http://192.168.8.1:2050/opennds_preauth/?fas=x | GET http://status.client/ | +fas=done
+opennds-email-login.html | http://192.168.8.1:2050/opennds_preauth/?fas=x | block:PERSONAL_INFO
+opennds-voucher.html | http://192.168.8.1:2050/opennds_preauth/?fas=x | block:ACCESS_CODE
+nodogsplash-default.html | http://192.168.1.1:2050/splash.html | GET http://192.168.1.1:2050/nodogsplash_auth/ | +tok=d0f6e32a | -username | -password
+pfsense-terms-only.html | https://cp.example.net:8003/index.php?zone=guest | POST https://cp.example.net:8003/index.php | +accept=Login | +redirurl=
+pfsense-user-pass.html | https://cp.example.net:8003/index.php?zone=staff | block:PASSWORD
+meraki-click-through.html | https://n247.network-auth.com/splash/?mac=1 | GET https://n247.network-auth.com/splash/grant | +continue_url=
+cisco-wlc-passthrough.html | https://1.1.1.1/login.html?redirect=www.example.com | POST https://1.1.1.1/login.html | +buttonClicked=4
+aruba-click-through.html | https://securelogin.example.com/cgi-bin/login?cmd=login | POST https://securelogin.example.com/cgi-bin/login | +accept_terms=1 | +cmd=authenticate | -marketing
+opnsense-ajax.html | https://cp.example.org:8000/index.html | block:NO_ACTION
+mikrotik-login.html | http://hotspot.lan/login | block:PASSWORD
+hotel-room-surname.html | http://10.10.0.1/ | block:ACCESS_CODE
+spa-portal.html | https://unifi.example:8843/guest/s/default/ | block:NO_ACTION
+chinese-one-click.html | http://172.16.0.1/portal/index.html | POST http://172.16.0.1/portal/auth | +agree=on | +usermac= | -sub=
+marketing-unlabelled.html | http://10.0.0.1/ | POST http://10.0.0.1/login | +terms=1 | -news | +mac=
+marketing-required.html | http://10.0.0.1/ | block:CONSENT
+radio-unselected.html | http://10.0.0.1/ | block:CONSENT
+radio-optional.html | http://10.0.0.1/ | POST http://10.0.0.1/go | +tc=on | -src
+social-only.html | http://10.0.0.1/ | block:NO_ACTION
+phone-type.html | http://10.0.0.1/ | block:PERSONAL_INFO
+decline-script.html | http://10.0.0.1/ | POST http://10.0.0.1/fgtauth | +answer=1 | -logout

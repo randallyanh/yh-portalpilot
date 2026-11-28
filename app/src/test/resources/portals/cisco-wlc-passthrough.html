@@ -1,0 +1,20 @@
+<html><head><title>Web Authentication</title>
+<script>
+function submitAction(){
+  var link = document.location.href;
+  var searchString = "redirect=";
+  var equalIndex = link.indexOf(searchString);
+  var redirectUrl = "";
+  if (equalIndex >= 0) { redirectUrl = link.substring(equalIndex + searchString.length); }
+  document.forms[0].redirect_url.value = redirectUrl;
+  document.forms[0].buttonClicked.value = 4;
+  document.forms[0].submit();
+}
+</script></head><body>
+<form method="post" action="https://1.1.1.1/login.html">
+<input type="hidden" name="buttonClicked" size="16" maxlength="15" value="0">
+<input type="hidden" name="redirect_url" size="255" maxlength="255" value="">
+<input type="hidden" name="err_flag" size="16" maxlength="15" value="0">
+<p>Welcome to the Cisco wireless network. Cisco is pleased to provide the Wireless LAN infrastructure for your network.</p>
+<input type="button" name="Submit" value="Accept" class="button" onclick="submitAction();">
+</form></body></html>

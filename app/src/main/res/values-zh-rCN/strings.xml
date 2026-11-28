@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">自动登录公共 Wi-Fi 的登录页面。</string>
+
+    <string name="status_on">正在留意 Wi-Fi 登录页面</string>
+    <string name="status_off">已暂停</string>
+    <string name="status_how">遇到要同意条款的 Wi-Fi，几秒内自动完成。从不填写密码、个人信息或付款信息。</string>
+    <string name="accept_new">新的登录页面也直接同意</string>
+    <string name="check_now">立即检查</string>
+    <string name="checking">正在检查…</string>
+    <string name="check_no_wifi">没有连接 Wi-Fi。</string>
+    <string name="check_online">网络正常，无需操作。</string>
+    <string name="check_ask">发现新的登录页面，请在通知里允许。</string>
+    <string name="check_blocked">这个登录页面已设为“从不”。</string>
+
+    <string name="setup_title">完成设置</string>
+    <string name="setup_why">让 PortalPilot 在关闭后也能工作：</string>
+    <string name="setup_notifications">允许通知</string>
+    <string name="setup_battery">电池：设为“无限制”</string>
+    <string name="setup_autostart">小米：允许自启动</string>
+    <string name="setup_autostart_blocked">小米：允许自启动（目前被阻止）</string>
+    <string name="setup_background_blocked">允许后台启动（手机目前阻止了它）</string>
+    <string name="setup_fix">去设置</string>
+
+    <string name="pages_title">登录页面</string>
+    <string name="pages_empty">暂无。第一次登录后会显示在这里。</string>
+    <plurals name="signed_in_times">
+        <item quantity="other">已自动登录 %d 次</item>
+    </plurals>
+    <string name="session_length">每次大约可用 %s</string>
+    <string name="hours_minutes">%1$d 小时 %2$d 分钟</string>
+    <string name="minutes">%d 分钟</string>
+    <string name="forget">忘记</string>
+    <string name="blocked_title">从不同意</string>
+    <string name="allow_again">恢复询问</string>
+    <string name="clear_data">清除全部记录</string>
+    <string name="clear_data_done">已删除登录页面和活动记录。</string>
+
+    <string name="activity_title">最近活动</string>
+    <string name="activity_empty">暂无。</string>
+    <string name="ev_signed_in">已自动登录</string>
+    <string name="ev_asked">遇到新的登录页面，已询问你</string>
+    <string name="ev_failed">未能登录</string>
+
+    <string name="channel_signed_in">已登录</string>
+    <string name="channel_signed_in_desc">自动登录后的一条安静提示。</string>
+    <string name="channel_needs_you">需要你处理</string>
+    <string name="channel_needs_you_desc">新的登录页面，或 PortalPilot 无法自己完成的登录。</string>
+    <string name="n_signed_in">已登录 %s</string>
+    <string name="n_signed_in_text">PortalPilot 已替你同意 Wi-Fi 使用条款。</string>
+    <string name="n_ask">新的 Wi-Fi 登录页面：%s</string>
+    <string name="n_ask_text">现在及以后都自动同意它的条款吗？（按钮：“%s”）</string>
+    <string name="n_needs_you">%s 需要你处理</string>
+    <string name="n_failed">未能登录 %s</string>
+    <string name="n_failed_text">请点 Android 的“登录到网络”通知，自己登录。</string>
+    <string name="a_accept">同意并记住</string>
+    <string name="a_never">从不</string>
+
+    <string name="why_password">它要求输入密码，需要你自己登录。</string>
+    <string name="why_personal">它要求填写个人信息，需要你自己登录。</string>
+    <string name="why_code">它要求输入代码或房间号，需要你自己登录。</string>
+    <string name="why_payment">它要求付款，需要你自己登录。</string>
+    <string name="why_consent">它要求你勾选或选择的不只是“同意条款”，请自己决定。</string>
+    <string name="why_unknown">它没有简单的同意按钮，需要你自己登录。</string>
+
+    <string name="footer">PortalPilot %s · 开源 · 无广告、无跟踪、无需账号</string>
+    <string name="accept_new_hint">关闭时，每个新的登录页面会先问你一次。</string>
+    <string name="switch_enabled">自动登录</string>
+    <string name="hero_until">大约 %s 到期，到时会自动重新登录</string>
+    <string name="hero_renews">到期后会自动重新登录</string>
+    <string name="hero_paused_sub">Wi-Fi 登录页面需要你自己处理。</string>
+    <string name="hero_ask_sub">在通知里点“同意并记住”，或者自己登录。</string>
+    <string name="ev_took">用时 %s 秒</string>
+    <string name="fail_not_found">没找到登录页面</string>
+    <string name="fail_no_internet">已同意，但仍然无法上网</string>
+    <string name="hours">%d 小时</string>
+</resources>

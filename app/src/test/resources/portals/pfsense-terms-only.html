@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Captive Portal Login Page</title></head><body>
+<div id="content"><div class="login-card"><h1></h1><div id="error-message"></div>
+<form name="login_form" method="post" action="https://cp.example.net:8003/index.php?zone=guest">
+<div class="login-help"><ul class="list"><li class="list__item">
+<label class="label--checkbox">
+<input type="checkbox" class="checkbox" onchange="document.getElementById('login').disabled = !this.checked;">
+<span>I agree with the <a rel="noopener" href="#terms" onclick="document.getElementById('terms').style.display = 'block';">terms &amp; conditions</a></span>
+</label></li></ul></div>
+<input name="redirurl" type="hidden" value="http://example.com/">
+<input type="submit" name="accept" class="login login-submit" value="Login" id="login" disabled>
+</form></div>
+<div id="terms"><textarea readonly>Be nice.</textarea></div></div></body></html>

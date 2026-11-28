@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">PortalPilot</string>
+    <string name="tagline">Signs you in to public Wi-Fi login pages automatically.</string>
+
+    <string name="status_on">Watching for Wi-Fi login pages</string>
+    <string name="status_off">Paused</string>
+    <string name="status_how">Wi-Fi that asks you to accept its terms is handled in a few seconds. Never passwords, personal details or payments.</string>
+    <string name="accept_new">Accept new login pages without asking</string>
+    <string name="check_now">Check now</string>
+    <string name="checking">Checking…</string>
+    <string name="check_no_wifi">Not connected to Wi-Fi.</string>
+    <string name="check_online">Internet works. Nothing to do.</string>
+    <string name="check_ask">Found a new login page. Use the notification to allow it.</string>
+    <string name="check_blocked">This login page is set to “never”.</string>
+
+    <string name="setup_title">Finish setup</string>
+    <string name="setup_why">So PortalPilot can work while the app is closed:</string>
+    <string name="setup_notifications">Allow notifications</string>
+    <string name="setup_battery">Battery: set to “No restrictions”</string>
+    <string name="setup_autostart">Xiaomi: allow auto-start</string>
+    <string name="setup_autostart_blocked">Xiaomi: allow auto-start (blocked right now)</string>
+    <string name="setup_background_blocked">Allow starting in the background (your phone blocked it)</string>
+    <string name="setup_fix">Set up</string>
+
+    <string name="pages_title">Login pages</string>
+    <string name="pages_empty">None yet. They appear here after the first sign-in.</string>
+    <plurals name="signed_in_times">
+        <item quantity="one">Signed in automatically %d time</item>
+        <item quantity="other">Signed in automatically %d times</item>
+    </plurals>
+    <string name="session_length">sessions last about %s</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+    <string name="minutes">%d min</string>
+    <string name="forget">Forget</string>
+    <string name="blocked_title">Never accept</string>
+    <string name="allow_again">Ask again</string>
+    <string name="clear_data">Forget everything</string>
+    <string name="clear_data_done">Login pages and activity deleted.</string>
+
+    <string name="activity_title">Recent activity</string>
+    <string name="activity_empty">Nothing yet.</string>
+    <string name="ev_signed_in">Signed in automatically</string>
+    <string name="ev_asked">Asked you about a new login page</string>
+    <string name="ev_failed">Couldn’t sign in</string>
+
+    <string name="channel_signed_in">Signed in</string>
+    <string name="channel_signed_in_desc">A quiet note after an automatic sign-in.</string>
+    <string name="channel_needs_you">Needs you</string>
+    <string name="channel_needs_you_desc">A new login page, or one PortalPilot can’t complete on its own.</string>
+    <string name="n_signed_in">Signed in to %s</string>
+    <string name="n_signed_in_text">PortalPilot accepted the Wi-Fi terms for you.</string>
+    <string name="n_ask">New Wi-Fi login page: %s</string>
+    <string name="n_ask_text">Accept its terms automatically now and in future? (Button: “%s”)</string>
+    <string name="n_needs_you">%s needs you</string>
+    <string name="n_failed">Couldn’t sign in to %s</string>
+    <string name="n_failed_text">Tap Android’s “Sign in to network” notification to do it yourself.</string>
+    <string name="a_accept">Accept &amp; remember</string>
+    <string name="a_never">Never</string>
+
+    <string name="why_password">It asks for a password, so you need to sign in yourself.</string>
+    <string name="why_personal">It asks for personal details, so you need to sign in yourself.</string>
+    <string name="why_code">It asks for a code or room number, so you need to sign in yourself.</string>
+    <string name="why_payment">It asks for payment, so you need to sign in yourself.</string>
+    <string name="why_consent">It asks you to tick or choose something that isn\'t just accepting the terms. Please decide yourself.</string>
+    <string name="why_unknown">It has no simple accept button, so you need to sign in yourself.</string>
+
+    <string name="footer">PortalPilot %s · open source · no ads, no tracking, no accounts</string>
+    <string name="accept_new_hint">When off, each new login page asks you once.</string>
+    <string name="switch_enabled">Sign in automatically</string>
+    <string name="hero_until">Until about %s, then it signs in again by itself</string>
+    <string name="hero_renews">When this sign-in expires, it signs in again by itself</string>
+    <string name="hero_paused_sub">Wi-Fi login pages are left to you.</string>
+    <string name="hero_ask_sub">Allow it from the notification, or sign in yourself.</string>
+    <string name="ev_took">took %s s</string>
+    <string name="fail_not_found">Couldn’t find the login page</string>
+    <string name="fail_no_internet">Accepted, but there’s still no internet</string>
+    <string name="hours">%d h</string>
+</resources>

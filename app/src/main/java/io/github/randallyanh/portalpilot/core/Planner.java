@@ -116,7 +116,7 @@ public final class Planner {
 
         for (Html.Form form : page.forms) {
             Blocker b = blocker(form);
-            Html.Field button = pickButton(form);
+            Html.Field button = pickButton(form, page.looseFields);
             int score = score(form, button);
             if (b != null && (score > 0 || b.strong())) {
                 if (blocked == null || b.ordinal() < blocked.ordinal()) blocked = b;
@@ -204,13 +204,23 @@ public final class Planner {
         return worst;
     }
 
-    static Html.Field pickButton(Html.Form form) {
+    static Html.Field pickButton(Html.Form form) { return pickButton(form, new ArrayList<>()); }
+
+    /**
+     * The button a person would press. A disabled one counts only when ticking a checkbox is
+     * what unlocks it: one in the form, or one outside every form (never submitted) that is a
+     * terms box or whose script names the button. A button whose script sets a field from an
+     * argument we cannot read is skipped: we would not know what it sends, and the page's own
+     * default may well mean "decline".
+     */
+    static Html.Field pickButton(Html.Form form, List<Html.Field> loose) {
         Html.Field best = null;
         int bestScore = -1;
         boolean hasCheckbox = false;
         for (Html.Field f : form.fields) if (f.type.equals("checkbox")) hasCheckbox = true;
         for (Html.Field f : form.fields) {
-            if (!f.isSubmit() || (f.disabled && !hasCheckbox)) continue;
+            if (!f.isSubmit() || (f.disabled && !hasCheckbox && !unlockedBy(loose, f))) continue;
+            if (unclearChange(form, f)) continue;
             String t = (f.label + " " + (f.value == null ? "" : f.value) + " " + f.hint).trim();
             if (NEGATIVE.matcher(t).find()) continue;
             int s = STRONG.matcher(t).find() ? 3 : ACCEPT.matcher(t).find() ? 2 : t.isEmpty() ? 1 : 0;
@@ -242,6 +252,35 @@ public final class Planner {
     private static final Pattern SET_VALUE = Pattern.compile(
             "(?:\\.([\\w-]{1,100})|getElementById\\(\\s*['\"]([\\w-]{1,100})['\"]\\s*\\)|\\[['\"]([\\w-]{1,100})['\"]\\])\\.value\\s*=\\s*"
                     + "(?:'([^']{0,500})'|\"([^\"]{0,500})\"|(-?\\d{1,20}(?:\\.\\d{1,20})?))");
+
+    /** A checkbox outside every form that unlocks this disabled button. */
+    static boolean unlockedBy(List<Html.Field> loose, Html.Field button) {
+        for (Html.Field f : loose) {
+            if (!f.type.equals("checkbox")) continue;
+            String d = f.describe().replace('_', ' ');
+            if (MARKETING.matcher(d).find()) continue;
+            if (TERMS.matcher(d).find()) return true;
+            if (!button.id.isEmpty() && f.onclick.contains(button.id) && f.onclick.contains("disabled")) return true;
+        }
+        return false;
+    }
+
+    // A field's value set from a function argument we could not read.
+    private static final Pattern UNKNOWN_VALUE = Pattern.compile(
+            "(?:\\.([\\w-]{1,100})|getElementById\\(\\s*['\"]([\\w-]{1,100})['\"]\\s*\\)|\\[['\"]([\\w-]{1,100})['\"]\\])\\.value\\s*=\\s*"
+                    + Pattern.quote(Html.UNKNOWN));
+
+    /** True when the button's script sets one of the form's fields from an argument we cannot read. */
+    static boolean unclearChange(Html.Form form, Html.Field button) {
+        Matcher m = UNKNOWN_VALUE.matcher(button.onclick);
+        while (m.find()) {
+            String target = m.group(1) != null ? m.group(1) : m.group(2) != null ? m.group(2) : m.group(3);
+            for (Html.Field f : form.fields) {
+                if (f != button && (target.equals(f.name) || target.equals(f.id))) return true;
+            }
+        }
+        return false;
+    }
 
     /** Field changes a button's onclick would make, read without running any script. */
     static java.util.Map<Html.Field, String> onclickValues(Html.Form form, Html.Field button) {

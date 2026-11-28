@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><title>Guest Wi-Fi Terms and Conditions of use</title>
+<script type="text/javascript">function terms_changed() { document.getElementById('submit_button').disabled = !document.getElementById('terms_and_conditions').checked; }</script>
+</head><body><div id="container">
+<div class="section"><p><strong>ACCEPTABLE USE POLICY</strong></p><p>Use this network lawfully. Traffic may be monitored.</p></div>
+<div id="redtext"><div style="margin-top:15px;">
+ <div style="float:left"><input style="margin-top: 5px;" type="checkbox" id="terms_and_conditions" value="1" onclick="terms_changed()" /></div>
+ <div style="float:left; width:85%"><p>You agree that you have read and understood these Terms and Conditions of Use and agree to be bound by them.</p></div>
+</div></div>
+<div style="clear:both;"></div>
+<form style="margin-top:5px;" action="/" method="post">
+<input type="hidden" name="4Tredir" value= "http://connectivitycheck.gstatic.com/generate_204">
+<input type="hidden" name="magic" value="5a1c9e07b23d4f68">
+<input type="hidden" name="answer" value="0">
+<div class="fec"><input type="submit" disabled id="submit_button" value= "Yes, I agree" onclick="sb('1')">
+<input type="submit" value= "No, I decline" onclick="sb('0')"></div>
+</form></div>
+<script> function sb(val) { document.forms[0].answer.value = val; document.forms[0].submit(); }</script></body></html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><title>Wi-Fi Terms</title></head><body>
+<p>By continuing you accept the terms of use.</p>
+<form action="/auth" method="post">
+<input type="hidden" name="answer" value="0">
+<input type="hidden" name="mac" value="aa">
+<input type="submit" value="Accept and connect" onclick="choose(window.pick)">
+</form>
+<script>function choose(v) { document.forms[0].answer.value = v; document.forms[0].submit(); }</script>
+</body></html>

@@ -514,8 +514,17 @@ public final class Html {
 
     private static final Pattern CALL = Pattern.compile("([A-Za-z_$][\\w$]{0,100})\\s*\\(");
     private static final int MAX_CALLS = 8;
+    private static final Pattern LITERAL = Pattern.compile(
+            "\\s*('[^'\\\\]{0,500}'|\"[^\"\\\\]{0,500}\"|-?\\d{1,20}(?:\\.\\d{1,20})?|true|false)\\s*([,)])");
 
-    /** onclick="submitAction()" -> also include the body of function submitAction from the page. */
+    /** Stands in for a function parameter whose argument is not a plain literal. */
+    public static final String UNKNOWN = "__unknown_argument__";
+
+    /**
+     * onclick="sb('1')" -> also include the body of function sb from the page, with its
+     * parameters replaced by the literal arguments, e.g. "answer.value = val" becomes
+     * "answer.value = '1'". A parameter we cannot read becomes {@link #UNKNOWN}.
+     */
     static String expandCalls(String onclick, String scripts) {
         if (onclick.isEmpty() || scripts.isEmpty()) return onclick;
         StringBuilder out = new StringBuilder(onclick);
@@ -523,17 +532,45 @@ public final class Html {
         Matcher m = CALL.matcher(onclick);
         while (m.find() && seen.size() < MAX_CALLS) {
             if (!seen.add(m.group(1))) continue;
-            String body = functionBody(scripts, m.group(1));
+            String body = functionBody(scripts, m.group(1), literalArgs(onclick, m.end()));
             if (body != null) out.append(';').append(body);
         }
         return out.toString();
     }
 
-    private static String functionBody(String scripts, String name) {
-        Matcher m = Pattern.compile("function\\s+" + Pattern.quote(name) + "\\s*\\([^)]{0,500}\\)\\s*\\{").matcher(scripts);
+    /** The arguments of a call whose '(' ends at {@code from}, if every one is a literal. */
+    static List<String> literalArgs(String s, int from) {
+        List<String> args = new ArrayList<>();
+        Matcher a = LITERAL.matcher(s);
+        int pos = from;
+        if (s.startsWith(")", skipSpace(s, pos))) return args;
+        while (args.size() < 16 && a.find(pos) && a.start() == pos) {
+            args.add(a.group(1));
+            pos = a.end();
+            if (a.group(2).equals(")")) return args;
+        }
+        return null;
+    }
+
+    private static int skipSpace(String s, int i) {
+        while (i < s.length() && Character.isWhitespace(s.charAt(i))) i++;
+        return i;
+    }
+
+    private static String functionBody(String scripts, String name, List<String> args) {
+        Matcher m = Pattern.compile("function\\s+" + Pattern.quote(name) + "\\s*\\(([^)]{0,500})\\)\\s*\\{").matcher(scripts);
         if (!m.find()) return null;
         int end = skipBlock(scripts, m.end());
-        return scripts.substring(m.end(), Math.max(m.end(), end - 1));
+        String body = scripts.substring(m.end(), Math.max(m.end(), end - 1));
+        String[] params = m.group(1).split(",");
+        for (int i = 0; i < params.length; i++) {
+            String p = params[i].trim();
+            if (!p.matches("[A-Za-z_$][\\w$]{0,100}")) continue;
+            String arg = args != null && i < args.size() ? args.get(i) : UNKNOWN;
+            body = Pattern.compile("(?<![\\w$.])" + Pattern.quote(p) + "(?![\\w$])")
+                    .matcher(body).replaceAll(Matcher.quoteReplacement(arg));
+        }
+        return body;
     }
 
     private static void add(Page page, Form form, Field f) {

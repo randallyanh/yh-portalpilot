@@ -24,3 +24,5 @@ radio-optional.html | http://10.0.0.1/ | POST http://10.0.0.1/go | +tc=on | -src
 social-only.html | http://10.0.0.1/ | block:NO_ACTION
 phone-type.html | http://10.0.0.1/ | block:PERSONAL_INFO
 decline-script.html | http://10.0.0.1/ | POST http://10.0.0.1/fgtauth | +answer=1 | -logout
+fortigate-gate-outside-form.html | http://10.20.0.1:1000/fgtauth?5a1c9e07b23d4f68 | POST http://10.20.0.1:1000/ | +magic=5a1c9e07b23d4f68 | +answer=1 | -answer=0 | +4Tredir=
+unclear-onclick.html | http://10.0.0.1/ | block:NO_ACTION
